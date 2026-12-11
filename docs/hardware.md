@@ -2,7 +2,13 @@
 
 The panel uses a Waveshare ESP32-S3-Touch-LCD-7B with a 1024 × 600 RGB display and GT911 touchscreen. It is mounted horizontally using a custom magnetic 3D-printed bracket designed to fit an existing Gira 0639 00 wall enclosure.
 
-The mount is intended to keep the front visually flush while allowing the panel to be removed for service and physical reset. Verify mechanical clearance, electrical safety and thermal behavior for your own installation. The mounting model is not included in this initial documentation release.
+The mount is intended to keep the front visually flush while allowing the panel to be removed for service and physical reset. Verify mechanical clearance, electrical safety and thermal behavior for your own installation. 
+
+## Download the 3D-printable mount
+
+[Waveshare ESP32-S3-Touch-LCD-7B magnetic flush wall mount — Printables](https://www.printables.com/model/1952517-waveshare-esp32-s3-touch-lcd-7b-magnetic-flush-wal)
+
+The model is hosted on Printables. Refer to the listing for the available files, printing instructions and applicable model license.
 
 ## Serial diagnostics
 
