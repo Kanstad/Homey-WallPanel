@@ -12,6 +12,8 @@ A custom smart home wall panel built with ESPHome, LVGL and Homey Pro. The proje
 - Homey Pro (2023)
 - Custom 3D-printed magnetic mount for an existing Gira wall enclosure
 
+**3D-printable mounting bracket:** [Waveshare ESP32-S3-Touch-LCD-7B magnetic flush wall mount on Printables](https://www.printables.com/model/1952517-waveshare-esp32-s3-touch-lcd-7b-magnetic-flush-wal).
+
 ## What the panel does
 
 - Lighting and dimming controls
@@ -57,4 +59,4 @@ Development preview: v1.5.4 Preview 2. A recent build has booted successfully af
 
 Technical discussion, reproducible bug reports and suggestions are welcome. Please remove credentials, device IDs and household information from logs or screenshots before posting.
 
-No firmware or model license has been selected yet. Third-party projects retain their own licenses.
+No firmware license has been selected yet. For the mounting model, refer to the license and usage terms on its Printables listing. Third-party projects retain their own licenses.
