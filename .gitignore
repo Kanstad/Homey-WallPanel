@@ -1,0 +1,13 @@
+# Private deployment files
+secrets.yaml
+secrets.*.yaml
+private/
+.env
+.env.*
+*.knxproj
+*.log
+*.elf
+*.bin
+.esphome/
+build/
+managed_components/
