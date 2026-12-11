@@ -2,6 +2,10 @@
 
 **Built from curiosity. Refined through debugging.**
 
+![Homey WallPanel mounted on the wall, showing the overview dashboard](wallpanel-overview.webp)
+
+*The installed WallPanel with its custom magnetic flush-mount frame. Private information on the display has been redacted.*
+
 A custom smart home wall panel built with ESPHome, LVGL and Homey Pro. The project explores how a compact ESP32-S3 touchscreen can replace a traditional wall-mounted KNX interface while integrating a wide range of smart home services.
 
 ## Hardware
