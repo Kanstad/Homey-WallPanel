@@ -1,0 +1,229 @@
+# Offline ESPHome demo for Waveshare ESP32-S3-Touch-LCD-7B (1024 x 600).
+# This is not the Homey WallPanel production configuration.
+# Board references: https://docs.waveshare.com/ESP32-S3-Touch-LCD-7B
+# ESPHome components: https://esphome.io/components/waveshare_io_ch32v003/
+esphome:
+  name: wallpanel-demo
+  friendly_name: WallPanel Offline Demo
+  min_version: 2026.11.2
+
+esp32:
+  variant: esp32s3
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+    advanced:
+      execute_from_psram: true
+
+psram:
+  mode: octal
+  speed: 80MHz
+
+logger:
+  hardware_uart: UART0
+  baud_rate: 115200
+
+i2c:
+  id: panel_bus
+  sda: GPIO8
+  scl: GPIO9
+  scan: true
+
+# Waveshare CH32V003 expander. Do not use this configuration on the
+# 800 x 480 LCD-7, the ESP32-P4 model, or a different I/O-expander revision.
+waveshare_io_ch32v003:
+  id: panel_io
+  i2c_id: panel_bus
+  address: 0x24
+
+power_supply:
+  - id: backlight_enable
+    pin:
+      waveshare_io_ch32v003: panel_io
+      number: 2
+      mode: OUTPUT
+    enable_time: 0ms
+    keep_on_time: 0ms
+
+output:
+  - platform: waveshare_io_ch32v003
+    id: backlight_pwm
+    waveshare_io_ch32v003_id: panel_io
+    power_supply: backlight_enable
+    inverted: true
+    zero_means_zero: true
+    safe_pwm_levels:
+      min_value: 1
+      max_value: 247
+
+light:
+  # This only powers the display backlight. The demo button never calls it.
+  - platform: monochromatic
+    id: panel_backlight
+    output: backlight_pwm
+    internal: true
+    restore_mode: ALWAYS_ON
+    default_transition_length: 0s
+
+display:
+  - platform: mipi_rgb
+    id: panel_display
+    model: RPI
+    dimensions:
+      width: 1024
+      height: 600
+    color_order: RGB
+    update_interval: never
+    auto_clear_enabled: false
+    pclk_pin: GPIO7
+    pclk_frequency: 30MHz
+    pclk_inverted: true
+    de_pin: GPIO5
+    hsync_pin:
+      number: GPIO46
+      ignore_strapping_warning: true
+    vsync_pin:
+      number: GPIO3
+      ignore_strapping_warning: true
+    reset_pin:
+      waveshare_io_ch32v003: panel_io
+      number: 3
+      mode: OUTPUT
+    hsync_back_porch: 152
+    hsync_front_porch: 48
+    hsync_pulse_width: 162
+    vsync_back_porch: 13
+    vsync_front_porch: 3
+    vsync_pulse_width: 45
+    data_pins:
+      red: [GPIO1, GPIO2, GPIO42, GPIO41, GPIO40]
+      green: [GPIO39, GPIO0, GPIO45, GPIO48, GPIO47, GPIO21]
+      blue: [GPIO14, GPIO38, GPIO18, GPIO17, GPIO10]
+
+touchscreen:
+  platform: gt911
+  id: panel_touch
+  i2c_id: panel_bus
+  display: panel_display
+  address: 0x5D
+  interrupt_pin: GPIO4
+  reset_pin:
+    waveshare_io_ch32v003: panel_io
+    number: 1
+    mode: OUTPUT
+
+globals:
+  - id: demo_light_on
+    type: bool
+    restore_value: false
+    initial_value: 'false'
+  - id: previous_clock_minute
+    type: int32_t
+    restore_value: false
+    initial_value: '-1'
+
+interval:
+  - interval: 1s
+    then:
+      - lambda: |-
+          // Simulated time, anchored to boot; never reads household/network time.
+          const auto uptime_s = static_cast<uint64_t>(esp_timer_get_time()) / 1000000ULL;
+          const int minute = static_cast<int>((13 * 60 + 36 + uptime_s / 60) % (24 * 60));
+          if (minute != id(previous_clock_minute)) {
+            id(previous_clock_minute) = minute;
+            lv_label_set_text_fmt(id(clock_value), "%02d:%02d", minute / 60, minute % 60);
+          }
+
+lvgl:
+  displays:
+    - panel_display
+  touchscreens:
+    - touchscreen_id: panel_touch
+  buffer_size: 25%
+  bg_color: 0x101721
+  text_color: 0xE8F0FA
+  widgets:
+    - label:
+        x: 52
+        y: 55
+        text: Homey WallPanel
+        text_font: montserrat_40
+    - label:
+        x: 54
+        y: 119
+        text: "OFFLINE DEMO  /  SIMULATED VALUES"
+        text_color: 0x75D9C1
+        text_font: montserrat_18
+    - obj:
+        x: 52
+        y: 185
+        width: 440
+        height: 200
+        radius: 20
+        bg_color: 0x1B293A
+        border_width: 0
+        pad_all: 0
+        scrollable: false
+        widgets:
+          - label:
+              x: 27
+              y: 27
+              text: DEMO CLOCK
+              text_color: 0xA2B8CE
+              text_font: montserrat_18
+          - label:
+              id: clock_value
+              x: 24
+              y: 66
+              text: "13:36"
+              text_font: montserrat_48
+    - obj:
+        x: 532
+        y: 185
+        width: 440
+        height: 200
+        radius: 20
+        bg_color: 0x1B293A
+        border_width: 0
+        pad_all: 0
+        scrollable: false
+        widgets:
+          - label:
+              x: 27
+              y: 27
+              text: SAMPLE ROOM TEMPERATURE
+              text_color: 0xA2B8CE
+              text_font: montserrat_18
+          - label:
+              x: 24
+              y: 66
+              text: "21.5 °C"
+              text_font: montserrat_48
+    - button:
+        x: 52
+        y: 423
+        width: 918
+        height: 85
+        radius: 18
+        bg_color: 0x284762
+        text_color: 0xFFFFFF
+        pressed:
+          bg_color: 0x386383
+        widgets:
+          - label:
+              id: demo_light_label
+              align: CENTER
+              text: "DEMO LIGHT: OFF"
+              text_font: montserrat_24
+        on_click:
+          - lambda: |-
+              id(demo_light_on) = !id(demo_light_on);
+              lv_label_set_text(id(demo_light_label),
+                                id(demo_light_on) ? "DEMO LIGHT: ON" : "DEMO LIGHT: OFF");
+              ESP_LOGI("wallpanel_demo", "Simulated light: %s", id(demo_light_on) ? "ON" : "OFF");
+    - label:
+        x: 54
+        y: 541
+        text: "Tap the button to test touch. No devices are controlled."
+        text_color: 0xA2B8CE
+        text_font: montserrat_18

@@ -47,6 +47,16 @@ flowchart TD
 
 The panel renders its interface locally using LVGL and obtains data through Homey's HTTP API. MQTT and a separate Home Assistant installation are not required for this implementation. Individual Homey integrations may themselves depend on external services.
 
+## Try it on a spare board
+
+The standalone demo lets you try the screen and touch input without connecting to Homey. It displays a clock and sample temperature, and the light button only changes a simulated state.
+
+- [Build and flash the demo](docs/getting-started.md)
+
+![Illustration of the WallPanel waking on the first touch, opening a page on the second, and showing Matrix rain at 13:37](assets/wallpanel-tour.gif)
+
+*Illustrated tour of the full WallPanel, using fictional data. This is not a recording of the standalone demo.*
+
 ## Project notes
 
 - [Architecture and design](docs/architecture.md)
@@ -57,10 +67,10 @@ The panel renders its interface locally using LVGL and obtains data through Home
 
 ## Status
 
-Development preview: v1.5.4 Preview 2. A recent build has booted successfully after investigating an LVGL initialization failure. Repeat boot and long-duration stability testing remain important. This repository begins as a documentation and engineering knowledge base; a sanitized, configurable firmware release is planned but not yet available.
+Development preview: v1.5.4 Preview 2. A recent build has booted successfully after investigating an LVGL initialization failure. Repeat boot and long-duration stability testing remain important. A standalone hardware demo is available above. The full household firmware is not included.
 
 ## Contributing
 
 Technical discussion, reproducible bug reports and suggestions are welcome. Please remove credentials, device IDs and household information from logs or screenshots before posting.
 
-No firmware license has been selected yet. For the mounting model, refer to the license and usage terms on its Printables listing. Third-party projects retain their own licenses.
+The original standalone ESPHome example in [`demo/`](demo/) is licensed under [MIT](demo/LICENSE). This license does not cover the full WallPanel firmware, other repository content, or the mounting model. For the mounting model, refer to its Printables listing. Third-party projects retain their own licenses.

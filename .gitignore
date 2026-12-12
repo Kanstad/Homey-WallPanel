@@ -11,3 +11,5 @@ private/
 .esphome/
 build/
 managed_components/
+.venv/
+__pycache__/
