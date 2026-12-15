@@ -7,10 +7,10 @@ If you already have a working WallPanel, keep its exact source, assets and a kno
 ## Build and flash over USB
 
 1. Install Python 3.12 or newer (below 3.16) using the [ESPHome installation guide](https://esphome.io/install/). Open a terminal in the repository root. Run `python -m venv .venv` and activate it with `.venv\Scripts\activate.bat` in Windows Command Prompt, or `source .venv/bin/activate` on macOS/Linux.
-2. Install the pinned ESPHome version in that environment, then validate and compile the example. The first build needs internet access to fetch the ESP32 toolchain and libraries. The demo itself runs offline.
+2. Install the patched ESPHome release in that environment, then validate and compile the example. See the [ESPHome Device Builder security advisory](https://esphome.io/blog/2026/12/11/critical-security-update-in-esphome-2026-11-3/). The issue does not affect already-running firmware. The first build needs internet access to fetch the ESP32 toolchain and libraries. The demo itself runs offline.
 
    ```text
-   python -m pip install esphome==2026.11.2
+   python -m pip install esphome==2026.11.3
    esphome config demo/wallpanel-demo.yaml
    esphome compile demo/wallpanel-demo.yaml
    ```
@@ -32,4 +32,4 @@ If you already have a working WallPanel, keep its exact source, assets and a kno
 
 Power-cycle the board and repeat the touch test before calling the hardware test complete. If the display stays black, first check that it is the **7B** variant, not the similarly named 7. Open the serial log with `esphome logs demo/wallpanel-demo.yaml --device COM5` and record whether initialization completes. If the picture appears but touch does not respond, note whether the problem also happens after a full power cycle. Share only sanitized logs.
 
-**Build verification:** Configuration validation and a full ESP32-S3 firmware build passed with ESPHome 2026.11.2 and ESP-IDF 5.5.6. Boot, display output and touch on a physical board have not been verified.
+**Build verification:** Configuration validation and a full ESP32-S3 firmware build passed with ESPHome 2026.11.3 and ESP-IDF 5.5.6. Boot, display output and touch on a physical board have not been verified.
